@@ -75,9 +75,6 @@ input{font-family:inherit}
 .mode-card p{margin:3px 0 0;font-size:13px;color:var(--ink-sub);line-height:1.55}
 .mode-card .chev{margin-left:auto;color:var(--ink-sub);flex:0 0 auto}
 .badge-soon{display:inline-block;font-size:11px;font-weight:700;color:var(--ink-sub);border:1.5px solid var(--line);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:2px}
-.home-note{margin-top:26px;text-align:center;font-size:12px;color:var(--ink-sub);line-height:1.8}
-.tag-stats{margin-top:18px;background:var(--surface-2);border:1.5px dashed var(--line);border-radius:16px;padding:12px 16px;font-size:13px;color:var(--ink-sub);line-height:1.8;text-align:center}
-.tag-stats b{color:var(--ink)}
 .topbar{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .back-btn{width:40px;height:40px;border-radius:14px;background:var(--surface);border:1.5px solid var(--line);display:grid;place-items:center;box-shadow:var(--shadow-sm);flex:0 0 auto}
 .back-btn svg{width:20px;height:20px}
@@ -99,6 +96,15 @@ input{font-family:inherit}
 .chip .dot{width:10px;height:10px;border-radius:50%;background:var(--c,#999);flex:0 0 auto}
 .chip.sel{border-color:var(--c,var(--pink));background:var(--surface-2)}
 .chip:not(.sel){opacity:.55}
+.series-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.series-head h3{margin:0;font-size:15px;font-weight:800}
+.series-head h3 .hint{font-size:12px;font-weight:500;color:var(--ink-sub)}
+.bulk-actions{display:flex;gap:8px;margin-left:auto}
+.bulk-btn{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800;min-height:36px;color:var(--pink-deep);box-shadow:var(--shadow-sm)}
+.bulk-btn:active{border-color:var(--pink)}
+@media (prefers-color-scheme: dark){.bulk-btn{color:var(--pink)}}
+.selector-bulk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.selector-bulk .label{font-size:14px;font-weight:800}
 .pool-info{margin-top:24px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.75;box-shadow:var(--shadow-sm)}
 .pool-info .warn{color:var(--red);font-weight:700}
 .start-btn{display:block;width:100%;margin-top:18px;padding:17px;border-radius:18px;background:linear-gradient(135deg,var(--pink),#ff7a59);color:#fff;font-size:19px;font-weight:800;box-shadow:var(--shadow);min-height:60px;transition:transform .12s ease}
@@ -184,7 +190,6 @@ input{font-family:inherit}
 .song-item .tile{flex:0 0 42px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px;background:var(--c,#999)}
 .song-item .t{font-weight:800;font-size:15px;line-height:1.4;word-break:break-word}
 .song-item .m{font-size:12px;color:var(--ink-sub);margin-top:1px}
-.song-item .tag-badge{margin:0 0 0 auto;flex:0 0 auto}
 .list-note{text-align:center;font-size:13px;color:var(--ink-sub);padding:14px 0;line-height:1.7}
 .confirm-card{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;box-shadow:var(--shadow-sm);padding:26px 20px;text-align:center;margin-top:10px}
 .confirm-card .who{font-size:14px;font-weight:800;color:var(--pink-deep)}
@@ -358,8 +363,6 @@ input{font-family:inherit}
         <span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span>
       </button>
     </div>
-    <div class="tag-stats" id="tag-stats"></div>
-    <p class="home-note">μ'sの全131曲は初期設定で「イントロ」タグ付きだよ（管理者画面で個別に直せる）。<br>他のシリーズはサビから始まる試聴が混ざっているから、<br>ホーム下部の管理者画面でイントロ／サビを判定してタグを付けると、<br>そのタグで出題範囲を絞れるようになる。</p>
     <p class="footer-note">非公式ファンメイドです。ラブライブ！シリーズの公式とは関係ありません。<br>試聴音源：Apple Music / iTunes のプレビュー</p>
     <button class="admin-entry" id="btn-admin">管理者画面（イントロ／サビ判定）</button>
   </section>
@@ -439,16 +442,14 @@ input{font-family:inherit}
       </div>
     </div>
     <div class="set-group">
-      <h3>出題シリーズ <span class="hint">複数選択可</span></h3>
-      <div class="chips" id="series-chips"></div>
-    </div>
-    <div class="set-group">
-      <h3>出題タグ</h3>
-      <div class="seg three" id="seg-tag">
-        <button data-val="both">両方<small>未判定も含む</small></button>
-        <button data-val="intro">イントロのみ<small>判定済みだけ</small></button>
-        <button data-val="sabi">サビのみ<small>サビ当てクイズ</small></button>
+      <div class="series-head">
+        <h3>出題シリーズ <span class="hint">複数選択可</span></h3>
+        <div class="bulk-actions">
+          <button type="button" class="bulk-btn" id="series-all">全選択</button>
+          <button type="button" class="bulk-btn" id="series-none">全解除</button>
+        </div>
       </div>
+      <div class="chips" id="series-chips"></div>
     </div>
     <div class="set-group">
       <h3>問題数</h3>
@@ -469,7 +470,14 @@ input{font-family:inherit}
         <p id="selector-sub"></p>
       </div>
       <input class="search-box" id="selector-search" type="search" placeholder="曲名・ユニット名で検索" autocomplete="off">
-      <div class="chips" id="selector-chips" style="margin-top:12px"></div>
+      <div class="selector-bulk">
+        <span class="label">シリーズ絞り込み</span>
+        <div class="bulk-actions">
+          <button type="button" class="bulk-btn" id="selector-all">全選択</button>
+          <button type="button" class="bulk-btn" id="selector-none">全解除</button>
+        </div>
+      </div>
+      <div class="chips" id="selector-chips" style="margin-top:10px"></div>
       <div class="song-list" id="selector-list"></div>
     </div>
     <div id="selector-confirm" style="display:none">
@@ -500,7 +508,6 @@ input{font-family:inherit}
     </div>
     <div class="buzz-zone buzz-top" id="buzz-top" style="display:none"></div>
     <div class="stage">
-      <div><span class="tag-badge unknown" id="stage-tag">未判定</span></div>
       <div class="eq" id="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="elapsed"><span id="elapsed-num">0.0</span><small> 秒</small></div>
       <div class="stage-status" id="stage-status"></div>
@@ -528,7 +535,7 @@ input{font-family:inherit}
   <section id="screen-admin" class="screen">
     <div class="topbar">
       <button class="back-btn" id="admin-back" aria-label="戻る"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
-      <div><h2>管理者画面<span class="admin-badge">ADMIN</span></h2><div class="sub">試聴の始まりがイントロかサビかを判定してタグ付けする画面だよ。付けたタグはこの端末に保存されて、クイズの出題範囲にすぐ反映される。</div></div>
+      <div><h2>管理者画面<span class="admin-badge">ADMIN</span></h2><div class="sub">試聴の始まりがイントロかサビかを判定してタグ付けする画面だよ。付けたタグはこの端末に保存されるよ（今は将来用に貯めるだけで、出題範囲には影響しない）。</div></div>
     </div>
 
     <div class="admin-progress">
@@ -663,17 +670,11 @@ function applyTag(song, tag){
 function setTag(song, tag){
   applyTag(song, tag);
   try { localStorage.setItem(TAG_KEY, JSON.stringify(savedTags)); } catch(e){}
-  renderTagStats();
 }
 function tagCounts(){
   var c = {intro:0, sabi:0, unknown:0};
   SONGS.forEach(function(s){ c[s.tag]++; });
   return c;
-}
-function tagLabel(tag){
-  if (tag==="intro") return "イントロから再生";
-  if (tag==="sabi") return "サビから再生";
-  return "未判定（イントロかサビか不明）";
 }
 function tagBadgeHTML(tag){
   var label = tag==="intro" ? "イントロ" : tag==="sabi" ? "サビ" : "未判定";
@@ -728,27 +729,20 @@ function shortName(p){
 }
 
 /* ===== 設定状態 ===== */
-var settings = { players:1, mode:"haya", answer:"choice", series:{}, tagRange:"both", count:10 };
+var settings = { players:1, mode:"haya", answer:"choice", series:{}, count:10 };
 SERIES.forEach(function(_,i){ settings.series[i]=true; });
 
 function poolSongs(){
-  return SONGS.filter(function(s){
-    if (!settings.series[s.seriesIdx]) return false;
-    if (settings.tagRange==="intro" && s.tag!=="intro") return false;
-    if (settings.tagRange==="sabi" && s.tag!=="sabi") return false;
-    return true;
-  });
+  return SONGS.filter(function(s){ return !!settings.series[s.seriesIdx]; });
+}
+function setAllSeries(value){
+  SERIES.forEach(function(_,i){ settings.series[i] = !!value; });
 }
 
 /* ===== ホーム ===== */
-function renderTagStats(){
-  var c = tagCounts();
-  $("tag-stats").innerHTML =
-    "タグ付け状況：<b>イントロ "+c.intro+"曲</b> ／ <b>サビ "+c.sabi+"曲</b> ／ 未判定 "+c.unknown+"曲（全"+SONGS.length+"曲）";
-}
 $("btn-solo").addEventListener("click", function(){ openSettings(1); });
 $("btn-duo").addEventListener("click", function(){ showScreen("duo"); });
-$("duo-back").addEventListener("click", function(){ renderTagStats(); showScreen("home"); });
+$("duo-back").addEventListener("click", function(){ showScreen("home"); });
 $("btn-duo-offline").addEventListener("click", function(){ openSettings(2); });
 $("btn-duo-online").addEventListener("click", function(){ openOnlineEntry(); });
 
@@ -771,8 +765,9 @@ function segSetup(id, set){
 }
 segSetup("seg-mode", function(v){ settings.mode=v; });
 segSetup("seg-answer", function(v){ settings.answer=v; });
-segSetup("seg-tag", function(v){ settings.tagRange=v; });
 segSetup("seg-count", function(v){ settings.count=parseInt(v,10); });
+$("series-all").addEventListener("click", function(){ setAllSeries(true); renderSettings(); });
+$("series-none").addEventListener("click", function(){ setAllSeries(false); renderSettings(); });
 
 function renderSeriesChips(){
   var box = $("series-chips");
@@ -798,9 +793,11 @@ function renderSettings(){
   }
   mark("seg-mode", settings.mode);
   mark("seg-answer", settings.answer);
-  mark("seg-tag", settings.tagRange);
   mark("seg-count", settings.count);
   renderSeriesChips();
+  var selectedSeries = SERIES.filter(function(_,i){ return settings.series[i]; }).length;
+  $("series-all").disabled = selectedSeries === SERIES.length;
+  $("series-none").disabled = selectedSeries === 0;
 
   var pool = poolSongs();
   var info = $("pool-info");
@@ -812,20 +809,13 @@ function renderSettings(){
     return;
   }
   if (pool.length===0){
-    var msg = settings.tagRange==="sabi"
-      ? "「サビ」タグが付いた曲がまだないよ。ホーム下部の管理者画面で判定してタグを付けてね。"
-      : settings.tagRange==="intro"
-      ? "「イントロ」タグが付いた曲がまだないよ。ホーム下部の管理者画面で判定してタグを付けてね。"
-      : "出題できる曲がないよ。";
-    info.innerHTML = '<span class="warn">'+msg+"</span>";
+    info.innerHTML = '<span class="warn">出題できる曲がないよ。シリーズを1つ以上選んでね。</span>';
     startBtn.disabled = true;
     return;
   }
   var eff = Math.min(settings.count, pool.length);
   var html = "出題候補 <b>"+pool.length+"曲</b> から <b>"+eff+"問</b> 出題";
   if (eff < settings.count) html += '<br><span class="warn">候補が少ないので'+eff+"問に減らすね。</span>";
-  if (settings.tagRange!=="both" && pool.length < 10)
-    html += "<br>タグ付きの曲がまだ少ないから、管理者画面で判定を増やしていこう。";
   if (settings.players===2 && settings.mode==="kougo")
     html += "<br>出題はP1→P2、P2→P1と交互。選んだ曲は相手に見せないでね。";
   info.innerHTML = html;
@@ -833,7 +823,7 @@ function renderSettings(){
 }
 $("settings-back").addEventListener("click", function(){
   if (settings.players===2) showScreen("duo");
-  else { renderTagStats(); showScreen("home"); }
+  else showScreen("home");
 });
 $("btn-start").addEventListener("click", function(){ startGame(); });
 
@@ -1015,9 +1005,6 @@ function setupQuestion(song){
   game.choices = settings.answer==="choice" ? makeChoices(song) : [];
 
   renderScoreboard();
-  var badge = $("stage-tag");
-  badge.className = "tag-badge " + song.tag;
-  badge.textContent = tagLabel(song.tag);
   $("elapsed-num").textContent = "0.0";
   $("panel-area").innerHTML = "";
   $("btn-pass").style.display = "";
@@ -1238,7 +1225,6 @@ $("btn-quit").addEventListener("click", function(){
     return;
   }
   game = null;
-  renderTagStats();
   showScreen("home");
 });
 
@@ -1278,7 +1264,6 @@ function renderRevealPanel(){
   area.innerHTML = '<div class="panel">' +
     '<div class="reveal-result '+cls+'">'+esc(resultText)+"</div>" +
     (subParts.length ? '<p class="panel-sub">'+esc(subParts.join(" ・ "))+"</p>" : "") +
-    '<div style="text-align:center">'+tagBadgeHTML(game.currentTag || song.tag)+"</div>" +
     '<div class="reveal-title">'+esc(song.title)+"</div>" +
     '<div class="reveal-meta">'+esc(song.series)+" ／ "+esc(song.unit)+" ／ "+song.year+"年</div>" +
     (song.members ? '<div class="reveal-members">'+esc(song.members)+"</div>" : "") +
@@ -1299,11 +1284,12 @@ function renderRevealPanel(){
 }
 
 /* ===== 選曲画面（交互選曲・2人） ===== */
-var selFilter = -1;
+var selSeries = {};
 var selPending = null;
 
 function openSelector(){
-  selFilter = -1;
+  selSeries = {};
+  SERIES.forEach(function(_,i){ selSeries[i] = !!settings.series[i]; });
   selPending = null;
   $("selector-main").style.display = "";
   $("selector-confirm").style.display = "none";
@@ -1312,10 +1298,10 @@ function openSelector(){
   $("selector-title").textContent =
     "Q"+game.q+"："+playerName(game.selector)+"が出題する曲を選ぼう";
   $("selector-sub").textContent = isOnline
-    ? playerName(game.answerer)+"には曲名が見えないよ。出題範囲はホスト設定のシリーズ・タグの中から。現在のスコア "+
+    ? playerName(game.answerer)+"には曲名が見えないよ。出題範囲はホスト設定のシリーズの中から。現在のスコア "+
       playerName(0)+" "+game.scores[0]+"点 / "+playerName(1)+" "+game.scores[1]+"点。"
     : "相手（"+playerName(game.answerer)+"）に見えないように選んでね。" +
-      "出題範囲は設定のシリーズ・タグの中からだよ。現在のスコア P1 "+game.scores[0]+"点 / P2 "+game.scores[1]+"点。";
+      "出題範囲は設定のシリーズの中からだよ。現在のスコア P1 "+game.scores[0]+"点 / P2 "+game.scores[1]+"点。";
   $("selector-search").value = "";
   renderSelectorChips();
   renderSelectorList();
@@ -1324,28 +1310,38 @@ function openSelector(){
 function renderSelectorChips(){
   var box = $("selector-chips");
   box.innerHTML = "";
-  function chip(label, val, color){
+  var available = 0, selected = 0;
+  SERIES.forEach(function(name,i){
+    if (!settings.series[i]) return;
+    available++;
+    if (selSeries[i]) selected++;
     var b = document.createElement("button");
-    b.className = "chip" + (selFilter===val ? " sel" : "");
-    if (color) b.style.setProperty("--c", color);
-    b.innerHTML = (color ? '<span class="dot"></span>' : "") + esc(label);
+    b.type = "button";
+    b.className = "chip" + (selSeries[i] ? " sel" : "");
+    b.style.setProperty("--c", SERIES_COLORS[i]);
+    b.innerHTML = '<span class="dot"></span>' + esc(name);
     b.addEventListener("click", function(){
-      selFilter = val;
+      selSeries[i] = !selSeries[i];
       renderSelectorChips();
       renderSelectorList();
     });
     box.appendChild(b);
-  }
-  chip("すべて", -1, null);
-  SERIES.forEach(function(name,i){
-    if (settings.series[i]) chip(name, i, SERIES_COLORS[i]);
   });
+  $("selector-all").disabled = selected === available;
+  $("selector-none").disabled = selected === 0;
 }
+function setAllSelectorSeries(value){
+  SERIES.forEach(function(_,i){ selSeries[i] = !!value && !!settings.series[i]; });
+  renderSelectorChips();
+  renderSelectorList();
+}
+$("selector-all").addEventListener("click", function(){ setAllSelectorSeries(true); });
+$("selector-none").addEventListener("click", function(){ setAllSelectorSeries(false); });
 function renderSelectorList(){
   var q = normalizeTitle($("selector-search").value || "");
   var list = game.pool.filter(function(s){
     if (game.used[s.id]) return false;
-    if (selFilter >= 0 && s.seriesIdx !== selFilter) return false;
+    if (!selSeries[s.seriesIdx]) return false;
     if (q && normalizeTitle(s.title).indexOf(q) < 0 &&
         normalizeTitle(s.unit).indexOf(q) < 0) return false;
     return true;
@@ -1363,15 +1359,16 @@ function renderSelectorList(){
     b.innerHTML = '<span class="tile" style="--c:'+SERIES_COLORS[s.seriesIdx]+';background:'+SERIES_COLORS[s.seriesIdx]+'">'+
       esc(s.title.charAt(0))+"</span>" +
       '<span><span class="t">'+esc(s.title)+'</span><div class="m">'+
-      esc(s.series)+" ／ "+esc(s.unit)+" ／ "+s.year+"年</div></span>" +
-      tagBadgeHTML(s.tag);
+      esc(s.series)+" ／ "+esc(s.unit)+" ／ "+s.year+"年</div></span>";
     b.addEventListener("click", function(){ confirmSelection(s); });
     box.appendChild(b);
   });
   var note = document.createElement("div");
   note.className = "list-note";
+  var anySelSeries = SERIES.some(function(_,i){ return selSeries[i]; });
   note.textContent = list.length===0
-    ? "該当する曲がないよ。検索ワードを変えてみてね。"
+    ? (anySelSeries ? "該当する曲がないよ。検索ワードを変えてみてね。"
+                    : "シリーズを1つ以上選んでね。「全選択」で全部表示できるよ。")
     : list.length > shown.length
       ? "全"+list.length+"曲中 "+shown.length+"曲を表示中。検索で絞り込んでね。"
       : "全"+list.length+"曲";
@@ -1385,8 +1382,8 @@ function confirmSelection(song){
   $("selector-confirm").style.display = "";
   $("confirm-who").textContent = playerName(game.selector)+"の出題曲";
   $("confirm-song").textContent = song.title;
-  $("confirm-meta").innerHTML =
-    esc(song.series)+" ／ "+esc(song.unit)+" ／ "+song.year+"年<br>"+tagBadgeHTML(song.tag);
+  $("confirm-meta").textContent =
+    song.series+" ／ "+song.unit+" ／ "+song.year+"年";
   $("confirm-warn").textContent =
     (typeof onlineState !== "undefined" && onlineState && onlineState.active)
       ? "確定すると"+playerName(game.answerer)+"の端末でも音源を先読みして、カウントダウンで同時に再生するよ。"
@@ -1479,8 +1476,7 @@ function renderHistory(){
     if (h.chosen==="パス") meta.push("パス");
     item.innerHTML =
       '<div class="row1"><span class="mark '+(h.ok ? "ok" : "ng")+'">'+(h.ok ? "○" : "×")+"</span>" +
-      '<span class="title">Q'+(i+1)+" "+esc(h.song.title)+"</span>" +
-      '<span style="margin-left:auto">'+tagBadgeHTML(h.song.tag)+"</span></div>" +
+      '<span class="title">Q'+(i+1)+" "+esc(h.song.title)+"</span></div>" +
       '<div class="meta">'+esc(meta.join(" ／ "))+"</div>";
     box.appendChild(item);
   });
@@ -1495,12 +1491,12 @@ $("btn-to-settings").addEventListener("click", function(){
 });
 $("btn-to-home").addEventListener("click", function(){
   if (typeof onlineState !== "undefined" && onlineState && onlineState.active) leaveOnlineRoom("home");
-  else { renderTagStats(); showScreen("home"); }
+  else showScreen("home");
 });
 
 /* ===== 管理者画面（イントロ／サビ判定・この端末に保存） =====
-   タグ付けはこの管理者画面だけで行う。付けたタグは savedTags / TAG_KEY に保存され、
-   クイズの出題範囲にそのまま反映される。 */
+   タグ付けはこの管理者画面だけで行う。付けたタグは savedTags / TAG_KEY に保存されるが、
+   現在のクイズの出題範囲には影響しない（将来用に貯めるだけ）。 */
 var adminTab = "list";
 var adminSeries = -1;
 var adminTagFilter = "all";
@@ -1827,7 +1823,6 @@ function seqUndo(){
       delete seqSkipped[s.id];
     });
     try { localStorage.setItem(TAG_KEY, JSON.stringify(savedTags)); } catch(e){}
-    renderTagStats();
   } else {
     setTag(song, seqLast.prev);
     delete seqSkipped[song.id];
@@ -1900,7 +1895,6 @@ function openAdmin(){
 $("btn-admin").addEventListener("click", openAdmin);
 $("admin-back").addEventListener("click", function(){
   adminStopAudio();
-  renderTagStats();
   showScreen("home");
 });
 
@@ -1986,7 +1980,6 @@ $("admin-import-file").addEventListener("change", function(){
     seqSkipped = {};
     seqOverrideId = null;
     seqLast = null;
-    renderTagStats();
     renderAdminProgress();
     renderAdminPanes();
     adminMsg("インポート完了：" + total + "曲分を反映したよ（イントロ " + applied.intro +
@@ -2211,7 +2204,6 @@ function leaveOnlineRoom(dest){
   if (tickTimer) clearInterval(tickTimer);
   hideOnlineNotice();
   $("countdown").classList.remove("show");
-  renderTagStats();
   showScreen(dest || "home");
 }
 $("lobby-leave").addEventListener("click", function(){ leaveOnlineRoom("online"); });
@@ -2408,7 +2400,6 @@ function settingsSummaryHTML(){
     ["モード", settings.mode==="haya" ? "早押し" : "交互選曲"],
     ["回答方式", settings.answer==="choice" ? "4択（15秒）" : "曲名入力（30秒）"],
     ["シリーズ", seriesNames],
-    ["出題タグ", settings.tagRange==="both" ? "両方（未判定も含む）" : settings.tagRange==="intro" ? "イントロのみ" : "サビのみ"],
     ["問題数", settings.count + "問"],
     ["出題候補", onlineState.poolIds.length + "曲"]
   ];
@@ -2433,16 +2424,17 @@ function lobbyHostSettingsHTML(){
   var anySeries = SERIES.some(function(_,i){ return settings.series[i]; });
   var poolHtml;
   if (!anySeries) poolHtml = '<span class="warn">シリーズを1つ以上選んでね。</span>';
-  else if (!pool.length) poolHtml = '<span class="warn">出題できる曲がないよ。タグ範囲を「両方」に戻すか、シリーズを増やしてね。</span>';
-  else poolHtml = "出題候補 <b>"+pool.length+"曲</b> から <b>"+Math.min(settings.count,pool.length)+"問</b> 出題" +
-    "<br>タグの判定はホスト（あなた）の端末の状態で決まるよ。";
+  else if (!pool.length) poolHtml = '<span class="warn">出題できる曲がないよ。シリーズを1つ以上選んでね。</span>';
+  else poolHtml = "出題候補 <b>"+pool.length+"曲</b> から <b>"+Math.min(settings.count,pool.length)+"問</b> 出題";
   return '<div class="set-group"><h3>ゲームモード</h3>' +
       seg("lobby-seg-mode", [["haya","早押し","ランダム選曲・早押し勝負"],["kougo","交互選曲","相手に出題する曲を選ぶ"]], settings.mode) + "</div>" +
     '<div class="set-group"><h3>回答方式</h3>' +
       seg("lobby-seg-answer", [["choice","4択","制限時間 15秒"],["input","曲名入力","制限時間 30秒・表記ゆれOK"]], settings.answer) + "</div>" +
-    '<div class="set-group"><h3>出題シリーズ <span class="hint">複数選択可</span></h3><div class="chips">'+chips+"</div></div>" +
-    '<div class="set-group"><h3>出題タグ</h3>' +
-      seg("lobby-seg-tag", [["both","両方","未判定も含む"],["intro","イントロのみ","判定済みだけ"],["sabi","サビのみ","サビ当てクイズ"]], settings.tagRange, true) + "</div>" +
+    '<div class="set-group"><div class="series-head"><h3>出題シリーズ <span class="hint">複数選択可</span></h3>' +
+      '<div class="bulk-actions">' +
+        '<button type="button" class="bulk-btn" data-lobby-bulk="all"'+(SERIES.every(function(_,i){ return settings.series[i]; }) ? " disabled" : "")+'>全選択</button>' +
+        '<button type="button" class="bulk-btn" data-lobby-bulk="none"'+(anySeries ? "" : " disabled")+'>全解除</button>' +
+      '</div></div><div class="chips">'+chips+"</div></div>" +
     '<div class="set-group"><h3>問題数</h3>' +
       seg("lobby-seg-count", [["5","5問"],["10","10問"],["20","20問"]], settings.count, true) + "</div>" +
     '<div class="pool-info">'+poolHtml+"</div>";
@@ -2460,8 +2452,13 @@ function bindLobbyHostSettings(){
   }
   bindSeg("lobby-seg-mode", function(v){ settings.mode = v; });
   bindSeg("lobby-seg-answer", function(v){ settings.answer = v; });
-  bindSeg("lobby-seg-tag", function(v){ settings.tagRange = v; });
   bindSeg("lobby-seg-count", function(v){ settings.count = parseInt(v,10); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lobby-bulk]"), function(btn){
+    btn.addEventListener("click", function(){
+      setAllSeries(btn.dataset.lobbyBulk === "all");
+      hostSettingsChanged();
+    });
+  });
   Array.prototype.forEach.call(document.querySelectorAll("[data-lobby-series]"), function(btn){
     btn.addEventListener("click", function(){
       var i = parseInt(btn.dataset.lobbySeries, 10);
@@ -2480,24 +2477,23 @@ function broadcastSettings(){
   if (!onlineIsHost()) return;
   onlineState.poolIds = poolSongs().map(function(s){ return s.id; });
   sendMsg({type:"settings", version:onlineState.settingsVersion,
-    settings:{mode:settings.mode, answer:settings.answer, tagRange:settings.tagRange,
+    settings:{mode:settings.mode, answer:settings.answer,
               count:settings.count,
               series:SERIES.map(function(_,i){ return !!settings.series[i]; })},
     poolIds:onlineState.poolIds});
 }
 function applySettingsPayload(p){
   var s = p.settings || {};
-  var before = JSON.stringify([settings.mode,settings.answer,settings.tagRange,settings.count,
+  var before = JSON.stringify([settings.mode,settings.answer,settings.count,
     SERIES.map(function(_,i){ return !!settings.series[i]; })]);
   if (s.mode==="haya" || s.mode==="kougo") settings.mode = s.mode;
   if (s.answer==="choice" || s.answer==="input") settings.answer = s.answer;
-  if (["both","intro","sabi"].indexOf(s.tagRange) >= 0) settings.tagRange = s.tagRange;
   if ([5,10,20].indexOf(s.count) >= 0) settings.count = s.count;
   if (Array.isArray(s.series)) SERIES.forEach(function(_,i){ settings.series[i] = !!s.series[i]; });
   settings.players = 2;
   onlineState.poolIds = Array.isArray(p.poolIds) ? p.poolIds.filter(function(id){ return SONG_BY_ID[id]; }) : [];
   onlineState.settingsVersion = p.version || 0;
-  var after = JSON.stringify([settings.mode,settings.answer,settings.tagRange,settings.count,
+  var after = JSON.stringify([settings.mode,settings.answer,settings.count,
     SERIES.map(function(_,i){ return !!settings.series[i]; })]);
   if (before !== after && onlineState.ready) setReady(false);
   renderLobby(true);
@@ -2525,7 +2521,7 @@ function renderLobby(force){
     onlineState.hostEntry && [onlineState.hostEntry.clientId,onlineState.hostEntry.name,onlineState.hostEntry.ready],
     onlineState.guestEntry && [onlineState.guestEntry.clientId,onlineState.guestEntry.name,onlineState.guestEntry.ready],
     onlineState.settingsVersion,
-    settings.mode, settings.answer, settings.tagRange, settings.count,
+    settings.mode, settings.answer, settings.count,
     SERIES.map(function(_,i){ return !!settings.series[i]; }),
     onlineState.poolIds.length, onlineState.note
   ]);
@@ -2584,7 +2580,7 @@ function initOnlineGame(total){
   game = {
     pool: onlineState.poolIds.map(function(id){ return SONG_BY_ID[id]; }).filter(Boolean),
     total: total, q:0, scores:[0,0], correct:[0,0], times:[0,0],
-    history:[], used:{}, queue:[], phase:"idle", current:null, currentTag:null,
+    history:[], used:{}, queue:[], phase:"idle", current:null,
     choices:[], buzzPlayer:-1, buzzTime:0, tried:{}, selector:0, answerer:-1,
     elapsedBase:0, segmentStart:null, audioEnded:false, deadline:0,
     revealInfo:null, quitArmed:false, buzzSent:false, answerSent:false, passSent:false
@@ -2600,7 +2596,7 @@ function hostStartGame(){
   game.queue = shuffle(pool).slice(0, total);
   sendMsg({type:"start", total:total, poolIds:onlineState.poolIds,
     names:onlineState.names.slice(),
-    settings:{mode:settings.mode, answer:settings.answer, tagRange:settings.tagRange,
+    settings:{mode:settings.mode, answer:settings.answer,
               count:settings.count,
               series:SERIES.map(function(_,i){ return !!settings.series[i]; })}});
   sendHello();
@@ -2679,7 +2675,7 @@ function beginOnlineQuestion(song){
   game.tried = {};
   onlineState.buzzCandidates = [];
   onlineState.audioReady = {host:false, guest:false};
-  var payload = {type:"preload", q:game.q, song:encSongId(song.id), tag:song.tag,
+  var payload = {type:"preload", q:game.q, song:encSongId(song.id),
     selector:game.selector, answerer:game.answerer,
     choiceIds:(settings.answer==="choice" ? makeChoices(song).map(function(s){ return s.id; }) : []),
     scores:game.scores.slice(), usedIds:Object.keys(game.used), tried:{},
@@ -2699,7 +2695,6 @@ function applyPreload(p){
   game.selector = (p.selector===undefined ? -1 : p.selector);
   game.answerer = (p.answerer===undefined ? -1 : p.answerer);
   game.current = song;
-  game.currentTag = p.tag || song.tag;
   game.choices = (p.choiceIds || []).map(function(id){ return SONG_BY_ID[id]; }).filter(Boolean);
   game.scores = (p.scores || game.scores).slice();
   game.used = {};
@@ -2716,9 +2711,6 @@ function applyPreload(p){
   game.buzzSent = false; game.answerSent = false; game.passSent = false;
   $("btn-quit").textContent = "やめる";
   renderScoreboard();
-  var badge = $("stage-tag");
-  badge.className = "tag-badge " + game.currentTag;
-  badge.textContent = tagLabel(game.currentTag);
   $("elapsed-num").textContent = "0.0";
   $("panel-area").innerHTML = '<div class="panel"><h3>音源を先読み中…</h3>' +
     '<p class="panel-sub">両方の端末の準備ができたら、カウントダウンで同時に再生するよ</p></div>';
@@ -2992,7 +2984,7 @@ function applyOtetsuki(p){
 }
 function hostReveal(ok, player, chosenLabel){
   var payload = {type:"reveal", q:game.q, ok:ok, player:player, chosenLabel:chosenLabel,
-    songId:game.current.id, tag:game.currentTag || game.current.tag,
+    songId:game.current.id,
     scores:game.scores.slice(), correct:game.correct.slice(), times:game.times.slice(),
     history:serializeHistory()};
   sendMsg(payload);
@@ -3003,7 +2995,6 @@ function applyReveal(p){
   var song = SONG_BY_ID[p.songId] || game.current;
   game.q = p.q;
   game.current = song;
-  game.currentTag = p.tag || song.tag;
   if (settings.mode==="kougo" && game.selector < 0) game.selector = 1 - p.player;
   game.scores = p.scores.slice();
   game.correct = p.correct.slice();
@@ -3092,7 +3083,7 @@ function sendSnapshot(){
   } else if (game.phase === "reveal" && game.revealInfo){
     sendMsg({type:"reveal", q:game.q, ok:game.revealInfo.ok, player:game.revealInfo.player,
       chosenLabel:game.revealInfo.chosen, songId:game.current.id,
-      tag:game.currentTag || game.current.tag, scores:game.scores.slice(),
+      scores:game.scores.slice(),
       correct:game.correct.slice(), times:game.times.slice(), history:serializeHistory()});
   } else if (game.phase === "done"){
     sendMsg({type:"result", total:game.total, scores:game.scores.slice(),
@@ -3102,7 +3093,7 @@ function sendSnapshot(){
     game.phase = "idle";
     onlineState.audioReady = {host:false, guest:false};
     var payload = {type:"preload", q:game.q, song:encSongId(game.current.id),
-      tag:game.currentTag || game.current.tag, selector:game.selector,
+      selector:game.selector,
       answerer:game.answerer,
       choiceIds:game.choices.map(function(s){ return s.id; }),
       scores:game.scores.slice(), usedIds:Object.keys(game.used),
@@ -3214,7 +3205,6 @@ function handleOnlineMsg(p){
 })();
 
 
-renderTagStats();
 </script>
 </body>
 </html>
