@@ -173,12 +173,6 @@ input{font-family:inherit}
 .reveal-title{text-align:center;font-size:21px;font-weight:800;line-height:1.45;margin:6px 0 4px;word-break:break-word}
 .reveal-meta{text-align:center;font-size:13px;color:var(--ink-sub);line-height:1.75}
 .reveal-members{text-align:center;font-size:12px;color:var(--ink-sub);line-height:1.7;margin-top:4px}
-.tag-ask{margin-top:16px;border-top:1.5px dashed var(--line);padding-top:14px}
-.tag-ask p{margin:0 0 10px;font-size:13px;font-weight:700;text-align:center;color:var(--ink-sub)}
-.tag-ask .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tag-ask button{padding:12px 8px;border-radius:14px;border:2px solid var(--line);background:var(--surface-2);font-size:14px;font-weight:800;min-height:50px}
-.tag-ask button.sel-intro{border-color:var(--green);color:var(--green)}
-.tag-ask button.sel-sabi{border-color:var(--amber);color:#b45309}
 .next-btn{display:block;width:100%;margin-top:16px;padding:16px;border-radius:16px;background:linear-gradient(135deg,var(--pink),#ff7a59);color:#fff;font-size:17px;font-weight:800;min-height:58px}
 .selector-head{margin-bottom:14px}
 .selector-head h2{margin:0;font-size:21px;font-weight:800;line-height:1.45}
@@ -220,8 +214,6 @@ input{font-family:inherit}
 .h-item .mark.ng{color:var(--red)}
 .h-item .title{font-weight:800;font-size:15px;line-height:1.45;word-break:break-word}
 .h-item .meta{font-size:12px;color:var(--ink-sub);margin-top:3px;line-height:1.7}
-.h-item .tag-ask{margin-top:11px;padding-top:11px}
-.h-item .tag-ask p{text-align:left;font-size:12px}
 .footer-note{margin-top:30px;text-align:center;font-size:11px;color:var(--ink-sub);line-height:1.8}
 .admin-entry{display:block;margin:14px auto 0;padding:10px 18px;font-size:12px;font-weight:700;color:var(--ink-sub);border:1.5px solid var(--line);border-radius:999px;background:var(--surface);min-height:40px}
 .admin-entry:active{border-color:var(--cyan);color:var(--cyan)}
@@ -367,7 +359,7 @@ input{font-family:inherit}
       </button>
     </div>
     <div class="tag-stats" id="tag-stats"></div>
-    <p class="home-note">μ'sの全131曲は初期設定で「イントロ」タグ付きだよ（管理者画面で個別に直せる）。<br>他のシリーズはサビから始まる試聴が混ざっているから、<br>答え合わせのときに「イントロだった／サビだった」を付けると、<br>次回からそのタグで出題範囲を絞れるようになる。</p>
+    <p class="home-note">μ'sの全131曲は初期設定で「イントロ」タグ付きだよ（管理者画面で個別に直せる）。<br>他のシリーズはサビから始まる試聴が混ざっているから、<br>ホーム下部の管理者画面でイントロ／サビを判定してタグを付けると、<br>そのタグで出題範囲を絞れるようになる。</p>
     <p class="footer-note">非公式ファンメイドです。ラブライブ！シリーズの公式とは関係ありません。<br>試聴音源：Apple Music / iTunes のプレビュー</p>
     <button class="admin-entry" id="btn-admin">管理者画面（イントロ／サビ判定）</button>
   </section>
@@ -666,7 +658,7 @@ function applyTag(song, tag){
     try { localStorage.setItem(TAG_KEY, JSON.stringify(savedTags)); } catch(e){}
   }
 })();
-/* 管理者画面（曲一覧／未判定を順に判定）と答え合わせで共通。
+/* 管理者画面（曲一覧／未判定を順に判定）で使う。
    同一試聴URLの曲（LIVE with a smile!の3件など）には同じタグを自動で反映する。 */
 function setTag(song, tag){
   applyTag(song, tag);
@@ -821,9 +813,9 @@ function renderSettings(){
   }
   if (pool.length===0){
     var msg = settings.tagRange==="sabi"
-      ? "「サビ」タグが付いた曲がまだないよ。ホーム下部の管理者画面で判定するか、「両方」で遊んで答え合わせでタグを付けてね。"
+      ? "「サビ」タグが付いた曲がまだないよ。ホーム下部の管理者画面で判定してタグを付けてね。"
       : settings.tagRange==="intro"
-      ? "「イントロ」タグが付いた曲がまだないよ。ホーム下部の管理者画面で判定するか、「両方」で遊んで答え合わせでタグを付けてね。"
+      ? "「イントロ」タグが付いた曲がまだないよ。ホーム下部の管理者画面で判定してタグを付けてね。"
       : "出題できる曲がないよ。";
     info.innerHTML = '<span class="warn">'+msg+"</span>";
     startBtn.disabled = true;
@@ -833,7 +825,7 @@ function renderSettings(){
   var html = "出題候補 <b>"+pool.length+"曲</b> から <b>"+eff+"問</b> 出題";
   if (eff < settings.count) html += '<br><span class="warn">候補が少ないので'+eff+"問に減らすね。</span>";
   if (settings.tagRange!=="both" && pool.length < 10)
-    html += "<br>タグ付きの曲がまだ少ないから、遊びながらタグを増やしていこう。";
+    html += "<br>タグ付きの曲がまだ少ないから、管理者画面で判定を増やしていこう。";
   if (settings.players===2 && settings.mode==="kougo")
     html += "<br>出題はP1→P2、P2→P1と交互。選んだ曲は相手に見せないでね。";
   info.innerHTML = html;
@@ -1250,21 +1242,6 @@ $("btn-quit").addEventListener("click", function(){
   showScreen("home");
 });
 
-function tagAskHTML(song){
-  return '<div class="tag-ask"><p>この試聴はどっちから始まってた？（タグ付け）</p><div class="row">' +
-    '<button data-tagbtn="intro" class="'+(song.tag==="intro" ? "sel-intro" : "")+'">イントロだった</button>' +
-    '<button data-tagbtn="sabi" class="'+(song.tag==="sabi" ? "sel-sabi" : "")+'">サビだった</button>' +
-    "</div></div>";
-}
-function bindTagButtons(container, song, after){
-  Array.prototype.forEach.call(container.querySelectorAll("[data-tagbtn]"), function(btn){
-    btn.addEventListener("click", function(){
-      setTag(song, btn.dataset.tagbtn);
-      if (after) after();
-    });
-  });
-}
-
 function reveal(ok, player, chosenLabel){
   game.phase = "reveal";
   freezeTimer();
@@ -1305,18 +1282,10 @@ function renderRevealPanel(){
     '<div class="reveal-title">'+esc(song.title)+"</div>" +
     '<div class="reveal-meta">'+esc(song.series)+" ／ "+esc(song.unit)+" ／ "+song.year+"年</div>" +
     (song.members ? '<div class="reveal-members">'+esc(song.members)+"</div>" : "") +
-    tagAskHTML(song) +
     '<div class="panel-tools"><button id="reveal-listen" type="button">もう一度聴く</button></div>' +
     '<button class="next-btn" id="btn-next">'+(game.q < game.total ? "次の問題へ" : "結果を見る")+"</button>" +
     "</div>";
 
-  bindTagButtons(area, song, function(){
-    game.currentTag = song.tag;
-    var badge = $("stage-tag");
-    badge.className = "tag-badge " + song.tag;
-    badge.textContent = tagLabel(song.tag);
-    renderRevealPanel();
-  });
   $("reveal-listen").addEventListener("click", function(){
     if (audio.paused){ playAudio(true); this.textContent = "止める"; }
     else { audio.pause(); this.textContent = "もう一度聴く"; }
@@ -1512,9 +1481,7 @@ function renderHistory(){
       '<div class="row1"><span class="mark '+(h.ok ? "ok" : "ng")+'">'+(h.ok ? "○" : "×")+"</span>" +
       '<span class="title">Q'+(i+1)+" "+esc(h.song.title)+"</span>" +
       '<span style="margin-left:auto">'+tagBadgeHTML(h.song.tag)+"</span></div>" +
-      '<div class="meta">'+esc(meta.join(" ／ "))+"</div>" +
-      tagAskHTML(h.song);
-    bindTagButtons(item, h.song, renderHistory);
+      '<div class="meta">'+esc(meta.join(" ／ "))+"</div>";
     box.appendChild(item);
   });
 }
@@ -1532,8 +1499,8 @@ $("btn-to-home").addEventListener("click", function(){
 });
 
 /* ===== 管理者画面（イントロ／サビ判定・この端末に保存） =====
-   タグは答え合わせ画面と共通の savedTags / TAG_KEY を使うので、
-   どちらで付けてもクイズの出題範囲にそのまま反映される。 */
+   タグ付けはこの管理者画面だけで行う。付けたタグは savedTags / TAG_KEY に保存され、
+   クイズの出題範囲にそのまま反映される。 */
 var adminTab = "list";
 var adminSeries = -1;
 var adminTagFilter = "all";
