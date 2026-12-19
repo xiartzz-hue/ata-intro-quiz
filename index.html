@@ -109,6 +109,48 @@ input{font-family:inherit}
 .selector-bulk .label{font-size:14px;font-weight:800}
 .pool-info{margin-top:24px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.75;box-shadow:var(--shadow-sm)}
 .pool-info .warn{color:var(--red);font-weight:700}
+.detail-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:100%;margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--surface);border:2px dashed var(--line);font-size:15px;font-weight:800;min-height:54px;line-height:1.4;text-align:center}
+.detail-btn:active{border-color:var(--pink)}
+.detail-btn .hint{display:block;font-size:11px;font-weight:500;color:var(--ink-sub);margin-top:2px}
+.detail-btn.has-excluded{border-style:solid;border-color:var(--pink);background:var(--surface-2);color:var(--pink-deep)}
+@media (prefers-color-scheme: dark){.detail-btn.has-excluded{color:var(--pink)}}
+.sheet-overlay{position:fixed;inset:0;background:rgba(20,8,18,.55);display:none;z-index:40}
+.sheet-overlay.show{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:640px;max-height:92dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border-radius:26px 26px 0 0;box-shadow:var(--shadow);padding:18px 16px 0}
+@media (min-width:720px){.sheet{bottom:auto;top:50%;transform:translateY(-50%);border-radius:26px;max-height:88dvh}}
+.sheet-head{display:flex;align-items:flex-start;gap:12px}
+.sheet-head h3{margin:0;font-size:20px;font-weight:800}
+.sheet-sub{margin:4px 0 0;font-size:12.5px;color:var(--ink-sub);line-height:1.65}
+.sheet-close{flex:0 0 auto;width:40px;height:40px;border-radius:14px;background:var(--surface);border:1.5px solid var(--line);display:grid;place-items:center;box-shadow:var(--shadow-sm);font-size:20px;font-weight:800;color:var(--ink-sub)}
+.detail-search{margin-top:14px}
+.detail-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.detail-tab{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:800;min-height:38px;display:inline-flex;align-items:center;gap:6px}
+.detail-tab .dot{width:9px;height:9px;border-radius:50%;background:var(--c,#999);flex:0 0 auto}
+.detail-tab.sel{border-color:var(--c,var(--pink));background:var(--surface-2)}
+.detail-tab .ex-badge{background:var(--pink);color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:1px 7px;line-height:1.5}
+.detail-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.detail-toolbar .info{font-size:13px;font-weight:700;color:var(--ink-sub)}
+.detail-toolbar .bulk-btn{margin-left:auto}
+.detail-body{overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:6px;padding:4px 2px 18px;min-height:120px}
+.detail-kind-head{margin:16px 0 9px;font-size:13px;font-weight:800;color:var(--ink-sub);display:flex;align-items:center;gap:8px}
+.detail-kind-head .dot{width:10px;height:10px;border-radius:50%;background:var(--c,#999);flex:0 0 auto}
+.detail-kind-head:first-child{margin-top:8px}
+.unit-chips{display:flex;flex-wrap:wrap;gap:8px}
+.unit-chip{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;min-height:40px;max-width:100%;display:inline-flex;align-items:center;gap:6px;text-align:left;line-height:1.45;word-break:break-word;transition:all .12s ease}
+.unit-chip .mark{flex:0 0 auto;font-weight:800;color:var(--green)}
+.unit-chip .cnt{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--ink-sub)}
+.unit-chip.sel{border-color:var(--c,var(--pink));background:var(--surface-2)}
+.unit-chip:not(.sel){opacity:.55;border-style:dashed}
+.unit-chip:not(.sel) .mark{color:var(--red)}
+.unit-chip:not(.sel) .uname{text-decoration:line-through}
+.detail-empty{padding:28px 8px;text-align:center;color:var(--ink-sub);font-size:14px;font-weight:700;line-height:1.8}
+.sheet-foot{border-top:1.5px solid var(--line);padding:12px 0 calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.detail-foot-info{font-size:13.5px;font-weight:700;text-align:center;line-height:1.6}
+.detail-foot-info .warn{color:var(--red)}
+.sheet-foot-btns{display:flex;gap:10px;margin-top:10px}
+.sheet-foot-btns .ghost-btn,.sheet-foot-btns .start-btn{margin-top:0;flex:1 1 0;min-height:54px}
+.sheet-foot-btns .start-btn{font-size:16px;padding:14px}
+.sheet-foot-btns .ghost-btn{font-size:14px;padding:14px 8px}
 .start-btn{display:block;width:100%;margin-top:18px;padding:17px;border-radius:18px;background:linear-gradient(135deg,var(--pink),#ff7a59);color:#fff;font-size:19px;font-weight:800;box-shadow:var(--shadow);min-height:60px;transition:transform .12s ease}
 .start-btn:active{transform:scale(.985)}
 .ghost-btn{display:block;width:100%;margin-top:12px;padding:14px;border-radius:16px;background:var(--surface);border:2px solid var(--line);font-size:15px;font-weight:700;min-height:52px}
@@ -456,6 +498,7 @@ input{font-family:inherit}
     <div class="set-group">
       <h3>曲の種類 <span class="hint">複数選択可・切ると出題から除外</span></h3>
       <div class="chips kind-chips" id="kind-chips"></div>
+      <button type="button" class="detail-btn" id="btn-detail-filter"></button>
     </div>
     <div class="set-group">
       <h3>問題数</h3>
@@ -591,6 +634,31 @@ input{font-family:inherit}
     <p id="online-notice-text"></p>
     <button class="start-btn" id="online-notice-lobby">ロビーへ戻る</button>
     <button class="ghost-btn" id="online-notice-close">閉じて待つ</button>
+  </div>
+</div>
+<div class="sheet-overlay" id="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <h3 id="detail-title">詳細絞り込み</h3>
+        <p class="sheet-sub">名義（個人・ユニット）ごとにタップで除外／復帰できるよ。除外した名義の曲は、自動選曲の候補から外れるよ（交互選曲の手動選曲には効かないよ）。</p>
+      </div>
+      <button type="button" class="sheet-close" id="detail-close" aria-label="閉じる">×</button>
+    </div>
+    <input class="search-box detail-search" id="detail-search" type="search" placeholder="名義名で検索（全シリーズ）" autocomplete="off">
+    <div class="detail-tabs" id="detail-tabs"></div>
+    <div class="detail-toolbar">
+      <span class="info" id="detail-toolbar-text"></span>
+      <button type="button" class="bulk-btn" id="detail-reset-series">全部含める</button>
+    </div>
+    <div class="detail-body" id="detail-body"></div>
+    <div class="sheet-foot">
+      <div class="detail-foot-info" id="detail-foot-info"></div>
+      <div class="sheet-foot-btns">
+        <button type="button" class="ghost-btn" id="detail-reset-all">除外をすべて解除</button>
+        <button type="button" class="start-btn" id="detail-done">閉じる</button>
+      </div>
+    </div>
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
@@ -753,16 +821,59 @@ var KINDS = [
   {key:"solo", label:"ソロ", color:"#f59e0b"}
 ];
 var settings = { players:1, mode:"haya", answer:"choice", series:{},
-                 kinds:{group:true, unit:true, solo:true}, count:10 };
+                 kinds:{group:true, unit:true, solo:true}, count:10,
+                 excludedUnits:{} };
 SERIES.forEach(function(_,i){ settings.series[i]=true; });
 
-/* 出題候補：シリーズ × 曲の種類。自動選曲と4択ダミーはこの中から選ぶ。 */
-function poolSongs(){
-  return SONGS.filter(function(s){
-    return !!settings.series[s.seriesIdx] && !!settings.kinds[s.kind];
+/* 名義カタログ：シリーズ×名義（unit）で全177件。Aqours名義はAqoursと
+   幻日のヨハネの両方にあるので、キーは「シリーズ番号|名義名」で区別する。
+   種類（グループ／ユニット／ソロ）は名義ごとに一意。 */
+function unitKeyOf(seriesIdx, unit){ return seriesIdx + "|" + unit; }
+function songUnitKey(song){ return unitKeyOf(song.seriesIdx, song.unit); }
+var UNITS_BY_SERIES = SERIES.map(function(_, i){
+  var map = {};
+  SONGS.forEach(function(s){
+    if (s.seriesIdx !== i) return;
+    if (!map[s.unit]) map[s.unit] = {seriesIdx:i, unit:s.unit, kind:s.kind,
+                                     count:0, key:unitKeyOf(i, s.unit)};
+    map[s.unit].count++;
+  });
+  var kindOrder = {group:0, unit:1, solo:2};
+  return Object.keys(map).map(function(u){ return map[u]; }).sort(function(a, b){
+    if (kindOrder[a.kind] !== kindOrder[b.kind]) return kindOrder[a.kind] - kindOrder[b.kind];
+    if (a.count !== b.count) return b.count - a.count;
+    return a.unit < b.unit ? -1 : 1;
+  });
+});
+var UNIT_BY_KEY = {};
+UNITS_BY_SERIES.forEach(function(list){
+  list.forEach(function(u){ UNIT_BY_KEY[u.key] = u; });
+});
+function isUnitExcluded(song){ return !!settings.excludedUnits[songUnitKey(song)]; }
+function excludedUnitCount(){ return Object.keys(settings.excludedUnits).length; }
+function excludedUnitsPayload(){
+  return Object.keys(settings.excludedUnits)
+    .filter(function(k){ return UNIT_BY_KEY[k]; }).sort();
+}
+function applyExcludedUnits(list){
+  settings.excludedUnits = {};
+  if (Array.isArray(list)) list.forEach(function(k){
+    if (UNIT_BY_KEY[k]) settings.excludedUnits[k] = true;
   });
 }
-/* 交互選曲の手動選曲用：種類の除外は効かせず、シリーズ内から自由に選べる。 */
+function detailButtonLabel(){
+  var n = excludedUnitCount();
+  return n > 0 ? "詳細絞り込み（" + n + "名義除外中）" : "詳細絞り込み";
+}
+
+/* 出題候補：シリーズ × 曲の種類 × 名義の除外。自動選曲と4択ダミーはこの中から選ぶ。 */
+function poolSongs(){
+  return SONGS.filter(function(s){
+    return !!settings.series[s.seriesIdx] && !!settings.kinds[s.kind] &&
+           !isUnitExcluded(s);
+  });
+}
+/* 交互選曲の手動選曲用：種類・名義の除外は効かせず、シリーズ内から自由に選べる。 */
 function seriesPoolSongs(){
   return SONGS.filter(function(s){ return !!settings.series[s.seriesIdx]; });
 }
@@ -786,11 +897,11 @@ function poolInfoState(extraNote){
       '<span class="warn">曲の種類（グループ／ユニット／ソロ）を1つ以上選んでね。</span>'};
   if (pool.length === 0)
     return {ok:false, html:"出題候補 <b>0曲</b><br>" +
-      '<span class="warn">この組み合わせで出題できる曲がないよ。シリーズか種類を増やしてね。</span>'};
+      '<span class="warn">この組み合わせで出題できる曲がないよ。シリーズ・種類・名義の除外を見直してね。</span>'};
   if (pool.length < settings.count)
     return {ok:false, html:"出題候補 <b>"+pool.length+"曲</b><br>" +
       '<span class="warn">候補が問題数（'+settings.count+"問）に満たないので開始できないよ。" +
-      "問題数を減らすか、シリーズ／種類を増やしてね。</span>"};
+      "問題数を減らすか、シリーズ／種類を増やす・名義の除外を解除してね。</span>"};
   var html = "出題候補 <b>"+pool.length+"曲</b> から <b>"+settings.count+"問</b> 出題";
   if (extraNote) html += "<br>" + extraNote;
   return {ok:true, html:html};
@@ -849,9 +960,9 @@ function renderKindChips(){
   var box = $("kind-chips");
   box.innerHTML = "";
   KINDS.forEach(function(d){
-    /* 件数は選択中シリーズの中での曲数（シリーズ×種類の掛け算が見えるように） */
+    /* 件数は選択中シリーズ・名義除外を反映した曲数（掛け算が見えるように） */
     var n = SONGS.filter(function(s){
-      return settings.series[s.seriesIdx] && s.kind === d.key;
+      return settings.series[s.seriesIdx] && s.kind === d.key && !isUnitExcluded(s);
     }).length;
     var b = document.createElement("button");
     b.type = "button";
@@ -877,6 +988,10 @@ function renderSettings(){
   mark("seg-count", settings.count);
   renderSeriesChips();
   renderKindChips();
+  var detailBtn = $("btn-detail-filter");
+  detailBtn.innerHTML = esc(detailButtonLabel()) +
+    '<span class="hint">個人・ユニット名義ごとに除外できる</span>';
+  detailBtn.classList.toggle("has-excluded", excludedUnitCount() > 0);
   var selectedSeries = SERIES.filter(function(_,i){ return settings.series[i]; }).length;
   $("series-all").disabled = selectedSeries === SERIES.length;
   $("series-none").disabled = selectedSeries === 0;
@@ -884,8 +999,8 @@ function renderSettings(){
   var note = "";
   if (settings.players===2 && settings.mode==="kougo"){
     note = "出題はP1→P2、P2→P1と交互。選んだ曲は相手に見せないでね。";
-    if (!KINDS.every(function(d){ return settings.kinds[d.key]; }))
-      note += "手動選曲では種類の除外は効かず、シリーズ内から自由に選べるよ。";
+    if (!KINDS.every(function(d){ return settings.kinds[d.key]; }) || excludedUnitCount() > 0)
+      note += "手動選曲では種類・名義の除外は効かず、シリーズ内から自由に選べるよ。";
   }
   var state = poolInfoState(note);
   $("pool-info").innerHTML = state.html;
@@ -896,6 +1011,195 @@ $("settings-back").addEventListener("click", function(){
   else showScreen("home");
 });
 $("btn-start").addEventListener("click", function(){ startGame(); });
+
+/* ===== 詳細絞り込みシート（名義単位の除外） =====
+   1人用・2人オフラインの設定画面と、オンラインのホスト設定から開く。
+   除外状態は settings.excludedUnits に保持し、画面を開き直しても残る。 */
+var detailContext = "offline"; /* "offline" | "online" */
+var detailTab = 0;
+function openDetailSheet(context){
+  detailContext = context;
+  if (!settings.series[detailTab]){
+    var first = SERIES.findIndex(function(_, i){ return settings.series[i]; });
+    if (first >= 0) detailTab = first;
+  }
+  $("detail-search").value = "";
+  $("detail-sheet").classList.add("show");
+  document.body.style.overflow = "hidden";
+  renderDetailSheet();
+  $("detail-body").scrollTop = 0;
+  $("detail-close").focus();
+}
+function closeDetailSheet(){
+  $("detail-sheet").classList.remove("show");
+  document.body.style.overflow = "";
+}
+/* 除外状態が変わったら、開いている設定画面側にも即反映する。
+   オンラインのホストならゲストへも同期する。 */
+function detailSettingsChanged(){
+  renderDetailSheet();
+  if (detailContext === "online" && typeof onlineState !== "undefined" &&
+      onlineState && onlineState.active && onlineState.role === "host"){
+    hostSettingsChanged();
+  } else {
+    renderSettings();
+  }
+}
+function toggleUnitExcluded(entry){
+  if (settings.excludedUnits[entry.key]) delete settings.excludedUnits[entry.key];
+  else settings.excludedUnits[entry.key] = true;
+  detailSettingsChanged();
+}
+function renderDetailSheet(){
+  var query = normalizeTitle($("detail-search").value || "");
+  /* タブ（シリーズごと、除外数があればバッジ表示） */
+  var tabs = $("detail-tabs");
+  tabs.innerHTML = "";
+  SERIES.forEach(function(name, i){
+    var ex = UNITS_BY_SERIES[i].filter(function(u){
+      return settings.excludedUnits[u.key];
+    }).length;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "detail-tab" + (!query && detailTab === i ? " sel" : "");
+    b.style.setProperty("--c", SERIES_COLORS[i]);
+    b.setAttribute("aria-pressed", !query && detailTab === i ? "true" : "false");
+    var dot = document.createElement("span"); dot.className = "dot";
+    b.appendChild(dot);
+    b.appendChild(document.createTextNode(name));
+    if (ex > 0){
+      var badge = document.createElement("span");
+      badge.className = "ex-badge";
+      badge.textContent = ex + "除外";
+      b.appendChild(badge);
+    }
+    b.addEventListener("click", function(){
+      detailTab = i;
+      $("detail-search").value = "";
+      renderDetailSheet();
+      $("detail-body").scrollTop = 0;
+    });
+    tabs.appendChild(b);
+  });
+  /* ツールバー */
+  var resetSeriesBtn = $("detail-reset-series");
+  if (query){
+    $("detail-toolbar-text").textContent = "全シリーズから検索中";
+    resetSeriesBtn.style.display = "none";
+  } else {
+    var list = UNITS_BY_SERIES[detailTab];
+    var exCount = list.filter(function(u){ return settings.excludedUnits[u.key]; }).length;
+    $("detail-toolbar-text").textContent = SERIES[detailTab] + "：" + list.length +
+      "名義中 " + exCount + "名義除外中";
+    resetSeriesBtn.style.display = "";
+    resetSeriesBtn.disabled = exCount === 0;
+  }
+  /* 名義チップ本体 */
+  var body = $("detail-body");
+  body.innerHTML = "";
+  function unitChip(entry){
+    var excluded = !!settings.excludedUnits[entry.key];
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "unit-chip" + (excluded ? "" : " sel");
+    b.style.setProperty("--c", SERIES_COLORS[entry.seriesIdx]);
+    b.setAttribute("aria-pressed", excluded ? "false" : "true");
+    b.setAttribute("aria-label", entry.unit + "（" + entry.count + "曲）" +
+      (excluded ? "、除外中。タップで復帰" : "、タップで除外"));
+    var mark = document.createElement("span");
+    mark.className = "mark";
+    mark.textContent = excluded ? "✕" : "✓";
+    var uname = document.createElement("span");
+    uname.className = "uname";
+    uname.textContent = entry.unit;
+    var cnt = document.createElement("span");
+    cnt.className = "cnt";
+    cnt.textContent = entry.count + "曲";
+    b.appendChild(mark); b.appendChild(uname); b.appendChild(cnt);
+    b.addEventListener("click", function(){ toggleUnitExcluded(entry); });
+    return b;
+  }
+  function kindHead(kindKey){
+    var d = KINDS.filter(function(k){ return k.key === kindKey; })[0];
+    var h = document.createElement("div");
+    h.className = "detail-kind-head";
+    h.style.setProperty("--c", d.color);
+    var dot = document.createElement("span"); dot.className = "dot";
+    h.appendChild(dot);
+    h.appendChild(document.createTextNode(d.label));
+    return h;
+  }
+  var shown = 0;
+  if (query){
+    SERIES.forEach(function(name, i){
+      var hits = UNITS_BY_SERIES[i].filter(function(u){
+        return normalizeTitle(u.unit).indexOf(query) >= 0;
+      });
+      if (!hits.length) return;
+      shown += hits.length;
+      var h = document.createElement("div");
+      h.className = "detail-kind-head";
+      h.style.setProperty("--c", SERIES_COLORS[i]);
+      var dot = document.createElement("span"); dot.className = "dot";
+      h.appendChild(dot);
+      h.appendChild(document.createTextNode(name));
+      body.appendChild(h);
+      var wrap = document.createElement("div");
+      wrap.className = "unit-chips";
+      hits.forEach(function(u){ wrap.appendChild(unitChip(u)); });
+      body.appendChild(wrap);
+    });
+    if (!shown){
+      var empty = document.createElement("div");
+      empty.className = "detail-empty";
+      empty.textContent = "その名義は見つからなかったよ。検索ワードを変えてみてね。";
+      body.appendChild(empty);
+    }
+  } else {
+    KINDS.forEach(function(d){
+      var entries = UNITS_BY_SERIES[detailTab].filter(function(u){
+        return u.kind === d.key;
+      });
+      if (!entries.length) return;
+      body.appendChild(kindHead(d.key));
+      var wrap = document.createElement("div");
+      wrap.className = "unit-chips";
+      entries.forEach(function(u){ wrap.appendChild(unitChip(u)); });
+      body.appendChild(wrap);
+    });
+  }
+  /* フッター：候補曲数と除外数 */
+  var pool = poolSongs().length;
+  var exTotal = excludedUnitCount();
+  var foot = "出題候補 <b>" + pool + "曲</b>";
+  if (exTotal > 0) foot += "・" + exTotal + "名義除外中";
+  if (pool < settings.count)
+    foot += '<br><span class="warn">候補が問題数（' + settings.count +
+      "問）に満たないので、このままでは開始できないよ。</span>";
+  $("detail-foot-info").innerHTML = foot;
+  $("detail-reset-all").disabled = exTotal === 0;
+}
+$("btn-detail-filter").addEventListener("click", function(){ openDetailSheet("offline"); });
+$("detail-close").addEventListener("click", closeDetailSheet);
+$("detail-done").addEventListener("click", closeDetailSheet);
+$("detail-sheet").addEventListener("click", function(e){
+  if (e.target === $("detail-sheet")) closeDetailSheet();
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && $("detail-sheet").classList.contains("show"))
+    closeDetailSheet();
+});
+$("detail-search").addEventListener("input", renderDetailSheet);
+$("detail-reset-series").addEventListener("click", function(){
+  UNITS_BY_SERIES[detailTab].forEach(function(u){
+    delete settings.excludedUnits[u.key];
+  });
+  detailSettingsChanged();
+});
+$("detail-reset-all").addEventListener("click", function(){
+  settings.excludedUnits = {};
+  detailSettingsChanged();
+});
 
 /* ===== ゲーム本体 ===== */
 var audio = new Audio();
@@ -1038,16 +1342,16 @@ function makeChoices(song){
   var seen = {};
   seen[normalizeTitle(song.title)] = true;
   var dummies = [];
-  /* ダミーは出題候補（シリーズ×種類）の中から。候補で足りない場合だけ、
-     除外していない種類の曲へ広げる（除外した種類は選択肢に出さない）。 */
+  /* ダミーは出題候補（シリーズ×種類×名義除外）の中から。候補で足りない場合だけ、
+     除外していない種類・名義の曲へ広げる（除外した種類・名義は選択肢に出さない）。 */
   var cand = (game && game.choicePool && game.choicePool.length) ? game.choicePool : poolSongs();
   var inCand = {};
   cand.forEach(function(s){ inCand[s.id] = true; });
   var tiers = [
     cand.filter(function(s){ return s.seriesIdx===song.seriesIdx; }),
     cand.filter(function(s){ return s.seriesIdx!==song.seriesIdx; }),
-    SONGS.filter(function(s){ return !inCand[s.id] && settings.kinds[s.kind] && s.seriesIdx===song.seriesIdx; }),
-    SONGS.filter(function(s){ return !inCand[s.id] && settings.kinds[s.kind] && s.seriesIdx!==song.seriesIdx; })
+    SONGS.filter(function(s){ return !inCand[s.id] && settings.kinds[s.kind] && !isUnitExcluded(s) && s.seriesIdx===song.seriesIdx; }),
+    SONGS.filter(function(s){ return !inCand[s.id] && settings.kinds[s.kind] && !isUnitExcluded(s) && s.seriesIdx!==song.seriesIdx; })
   ];
   tiers.reduce(function(acc, t){ return acc.concat(shuffle(t)); }, []).forEach(function(s){
     if (s.id === song.id) return;
@@ -2479,11 +2783,17 @@ function settingsSummaryHTML(){
   var seriesNames = SERIES.filter(function(_,i){ return settings.series[i]; }).join("・") || "（未選択）";
   var kindNames = KINDS.filter(function(d){ return settings.kinds[d.key]; })
     .map(function(d){ return d.label; }).join("・") || "（未選択）";
+  var exKeys = excludedUnitsPayload();
+  var exNames = exKeys.slice(0, 4).map(function(k){
+    return UNIT_BY_KEY[k].unit;
+  }).join("・");
+  if (exKeys.length > 4) exNames += "・他" + (exKeys.length - 4) + "名義";
   var rows = [
     ["モード", settings.mode==="haya" ? "早押し" : "交互選曲"],
     ["回答方式", settings.answer==="choice" ? "4択（15秒）" : "曲名入力（30秒）"],
     ["シリーズ", seriesNames],
     ["曲の種類", kindNames],
+    ["名義の除外", exKeys.length ? exKeys.length + "名義除外中（" + exNames + "）" : "なし"],
     ["問題数", settings.count + "問"],
     ["出題候補", onlineState.poolIds.length + "曲"]
   ];
@@ -2507,15 +2817,16 @@ function lobbyHostSettingsHTML(){
   var anySeries = SERIES.some(function(_,i){ return settings.series[i]; });
   var kindChips = KINDS.map(function(d){
     var n = SONGS.filter(function(s){
-      return settings.series[s.seriesIdx] && s.kind === d.key;
+      return settings.series[s.seriesIdx] && s.kind === d.key && !isUnitExcluded(s);
     }).length;
     return '<button type="button" class="chip'+(settings.kinds[d.key]?" sel":"")+
       '" data-lobby-kind="'+d.key+'" aria-pressed="'+(settings.kinds[d.key]?"true":"false")+
       '" style="--c:'+d.color+'"><span class="dot"></span>'+esc(d.label)+"（"+n+"）</button>";
   }).join("");
   var lobbyNote = "";
-  if (settings.mode==="kougo" && !KINDS.every(function(d){ return settings.kinds[d.key]; }))
-    lobbyNote = "手動選曲では種類の除外は効かず、シリーズ内から自由に選べるよ。";
+  if (settings.mode==="kougo" &&
+      (!KINDS.every(function(d){ return settings.kinds[d.key]; }) || excludedUnitCount() > 0))
+    lobbyNote = "手動選曲では種類・名義の除外は効かず、シリーズ内から自由に選べるよ。";
   var poolHtml = poolInfoState(lobbyNote).html;
   return '<div class="set-group"><h3>ゲームモード</h3>' +
       seg("lobby-seg-mode", [["haya","早押し","ランダム選曲・早押し勝負"],["kougo","交互選曲","相手に出題する曲を選ぶ"]], settings.mode) + "</div>" +
@@ -2527,7 +2838,10 @@ function lobbyHostSettingsHTML(){
         '<button type="button" class="bulk-btn" data-lobby-bulk="none"'+(anySeries ? "" : " disabled")+'>全解除</button>' +
       '</div></div><div class="chips">'+chips+"</div></div>" +
     '<div class="set-group"><h3>曲の種類 <span class="hint">複数選択可・切ると出題から除外</span></h3>' +
-      '<div class="chips kind-chips">'+kindChips+"</div></div>" +
+      '<div class="chips kind-chips">'+kindChips+"</div>" +
+      '<button type="button" class="detail-btn'+(excludedUnitCount() > 0 ? " has-excluded" : "")+
+        '" data-lobby-detail>'+esc(detailButtonLabel())+
+        '<span class="hint">個人・ユニット名義ごとに除外できる</span></button></div>' +
     '<div class="set-group"><h3>問題数</h3>' +
       seg("lobby-seg-count", [["5","5問"],["10","10問"],["20","20問"]], settings.count, true) + "</div>" +
     '<div class="pool-info">'+poolHtml+"</div>";
@@ -2566,6 +2880,9 @@ function bindLobbyHostSettings(){
       hostSettingsChanged();
     });
   });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lobby-detail]"), function(btn){
+    btn.addEventListener("click", function(){ openDetailSheet("online"); });
+  });
 }
 function hostSettingsChanged(){
   onlineState.settingsVersion++;
@@ -2579,12 +2896,14 @@ function broadcastSettings(){
   sendMsg({type:"settings", version:onlineState.settingsVersion,
     settings:{mode:settings.mode, answer:settings.answer,
               count:settings.count, kinds:kindsPayload(),
+              excludedUnits:excludedUnitsPayload(),
               series:SERIES.map(function(_,i){ return !!settings.series[i]; })},
     poolIds:onlineState.poolIds});
 }
 function applySettingsPayload(p){
   var s = p.settings || {};
   var before = JSON.stringify([settings.mode,settings.answer,settings.count,kindsPayload(),
+    excludedUnitsPayload(),
     SERIES.map(function(_,i){ return !!settings.series[i]; })]);
   if (s.mode==="haya" || s.mode==="kougo") settings.mode = s.mode;
   if (s.answer==="choice" || s.answer==="input") settings.answer = s.answer;
@@ -2592,10 +2911,13 @@ function applySettingsPayload(p){
   if (Array.isArray(s.series)) SERIES.forEach(function(_,i){ settings.series[i] = !!s.series[i]; });
   if (s.kinds && typeof s.kinds === "object")
     KINDS.forEach(function(d){ settings.kinds[d.key] = !!s.kinds[d.key]; });
+  /* 除外名義：旧バージョンのホストから来ない場合は「除外なし」として扱う */
+  applyExcludedUnits(Array.isArray(s.excludedUnits) ? s.excludedUnits : []);
   settings.players = 2;
   onlineState.poolIds = Array.isArray(p.poolIds) ? p.poolIds.filter(function(id){ return SONG_BY_ID[id]; }) : [];
   onlineState.settingsVersion = p.version || 0;
   var after = JSON.stringify([settings.mode,settings.answer,settings.count,kindsPayload(),
+    excludedUnitsPayload(),
     SERIES.map(function(_,i){ return !!settings.series[i]; })]);
   if (before !== after && onlineState.ready) setReady(false);
   renderLobby(true);
@@ -2624,6 +2946,7 @@ function renderLobby(force){
     onlineState.guestEntry && [onlineState.guestEntry.clientId,onlineState.guestEntry.name,onlineState.guestEntry.ready],
     onlineState.settingsVersion,
     settings.mode, settings.answer, settings.count, kindsPayload(),
+    excludedUnitsPayload(),
     SERIES.map(function(_,i){ return !!settings.series[i]; }),
     onlineState.poolIds.length, onlineState.note
   ]);
@@ -2701,6 +3024,7 @@ function hostStartGame(){
     names:onlineState.names.slice(),
     settings:{mode:settings.mode, answer:settings.answer,
               count:settings.count, kinds:kindsPayload(),
+              excludedUnits:excludedUnitsPayload(),
               series:SERIES.map(function(_,i){ return !!settings.series[i]; })}});
   sendHello();
   nextOnlineQuestion();
